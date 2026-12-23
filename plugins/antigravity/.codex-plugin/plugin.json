@@ -1,0 +1,12 @@
+{
+  "name": "antigravity",
+  "version": "1.0.2",
+  "description": "Delegate coding tasks and independent reviews to the official local Google Antigravity ACP agent.",
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "requires_local_executor": true,
+  "interface": {
+    "displayName": "Antigravity",
+    "shortDescription": "Background Antigravity CLI through ACP"
+  }
+}
