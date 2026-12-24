@@ -1,5 +1,11 @@
 # Changelog
 
+### Documentation · 2026-12-25
+
+- Added a project banner, direct links to setup and tools, and a worked Codex prompt. The Chinese overview covers the default workflow.
+- Separated review and implementation examples and documented the distinction between Codex tool approval and Antigravity's own ACP permission requests.
+- Added an opt-in TOML example for the MCP server bundled with this GitHub marketplace. Users can enable it per plugin and restore inherited behavior by removing the setting.
+
 ## 1.0.2
 
 First public marketplace release.

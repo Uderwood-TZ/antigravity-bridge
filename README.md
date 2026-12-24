@@ -1,33 +1,24 @@
 <div align="center">
 
-# Antigravity Bridge
+<img src="assets/hero.svg" alt="Antigravity Bridge" width="100%" />
 
-### Bring Google Antigravity into your Codex workflow.
+[![Release v1.0.2](https://img.shields.io/badge/release-v1.0.2-2474c6?style=flat-square)](https://github.com/Uderwood-TZ/antigravity-bridge/releases/tag/v1.0.2) [![Windows](https://img.shields.io/badge/Windows-local-1672AE?style=flat-square)](#quick-start) [![MCP](https://img.shields.io/badge/MCP-stdio-46556C?style=flat-square)](https://modelcontextprotocol.io/) [![MIT license](https://img.shields.io/badge/license-MIT-4C596A?style=flat-square)](LICENSE)
 
-**Two agents. Independent analysis. One workspace.**
-
-[![Release](https://img.shields.io/badge/release-v1.0.2-4285F4?style=flat-square)](CHANGELOG.md)
-[![Protocol](https://img.shields.io/badge/ACP-official-5f6368?style=flat-square)](https://antigravity.google/docs/cli/acp/)
-[![MCP](https://img.shields.io/badge/MCP-stdio-0ea5e9?style=flat-square)](https://modelcontextprotocol.io/)
-[![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://python.org/)
-[![Windows](https://img.shields.io/badge/Windows-desktop-0078D4?style=flat-square)](#quick-start)
-[![License](https://img.shields.io/badge/license-MIT-555?style=flat-square)](LICENSE)
-
-[Quick start](#quick-start) · [Features](#what-it-can-do) · [Tools](#tools) · [Configuration](#configuration) · [Changelog](CHANGELOG.md)
+[Quick start](#quick-start) &nbsp;·&nbsp; [Tools](#tools) &nbsp;·&nbsp; [Preapproval](#optional-tool-preapproval) &nbsp;·&nbsp; [Plan and default modes](#what-it-can-do) &nbsp;·&nbsp; [Changelog](CHANGELOG.md) &nbsp;·&nbsp; [中文](#中文简介)
 
 </div>
 
----
+Ask **`@Antigravity`** for an independent review of a local checkout. Codex starts the official [Antigravity CLI](https://antigravity.google/docs/cli/acp/) in the background and returns its findings in the same conversation.
 
-Antigravity Bridge is an independent MCP plugin that lets Codex delegate tasks to the official local [Google Antigravity CLI](https://antigravity.google/docs/cli/acp/). It starts the CLI's ACP server as a background process and transfers the response back to Codex through MCP.
+> `@Antigravity` Use plan mode to review the retry logic in this workspace. Show one sequence of events that could cause a duplicate write.
 
-Use it as a second coding agent for implementation, independent review, testing suggestions and technical analysis. The bridge uses the CLI's existing configuration and authorization; Google provides the agent and account/model access.
+For a first check, `status` tests the CLI connection and authenticated session without sending a model prompt.
 
 ## What it can do
 
 | Capability | Details |
 | --- | --- |
-| **@Antigravity** | Invoke the installed Antigravity agent from a local Codex conversation. |
+| **`@Antigravity`** | Invoke the installed Antigravity agent from a local Codex conversation. |
 | **Official ACP** | Communicates through `agy acp --sandbox` using JSON-RPC. |
 | **Background execution** | On Windows, the ACP subprocess starts without a visible console. |
 | **Workspace-aware tasks** | Pass an absolute project directory to the agent. |
@@ -50,7 +41,8 @@ codex plugin marketplace add Uderwood-TZ/antigravity-bridge
 codex plugin add antigravity@antigravity-bridge
 ```
 
-Or install a local clone:
+<details>
+<summary>Install from a local clone</summary>
 
 ```powershell
 git clone https://github.com/Uderwood-TZ/antigravity-bridge.git
@@ -59,15 +51,17 @@ codex plugin marketplace add .
 codex plugin add antigravity@antigravity-bridge
 ```
 
+</details>
+
 Open a fresh local Codex conversation and select **`@Antigravity`**. If the CLI needs first-time sign-in, follow [Google's official authorization flow](https://antigravity.google/docs/cli/acp/), for example `agy acp --login` in a terminal.
 
 ## Try it
 
-> @Antigravity Independently review this repository for concurrency bugs and suggest concrete fixes.
+> `@Antigravity` Independently review this repository for concurrency bugs and suggest concrete fixes.
 
-> @Antigravity Verify this derivation and point out any assumptions that require justification.
+> `@Antigravity` Verify this derivation and point out any assumptions that require justification.
 
-> @Antigravity Review the proposed patch against the test suite.
+> `@Antigravity` Review the proposed patch against the test suite.
 
 ## Tools
 
@@ -95,9 +89,22 @@ The prompt step has a 180-second timeout. Assistant text is collected up to 60,0
 
 Executable discovery checks the override, PATH, and the standard Windows installation under local application data. The bridge uses the CLI's existing authorization; no API credentials are embedded or stored by this project.
 
+## Optional tool preapproval
+
+To allow Codex to call **all tools in this plugin** without a separate confirmation for each call, add the following table to `~/.codex/config.toml`. If the table already exists, update its setting in place.
+
+```toml
+[plugins."antigravity@antigravity-bridge".mcp_servers."antigravity"]
+default_tools_approval_mode = "approve"
+```
+
+This covers the plugin's `status` and `ask` calls. Antigravity still runs with `agy acp --sandbox`. The bridge cancels interactive ACP permission requests and reports them to Codex.
+
+Open a new Codex conversation and call `status` to check the installation. To restore inherited approval behavior, remove the setting. Managed approval policies can still apply. [Codex configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)
+
 ## Permissions
 
-The Antigravity CLI's own settings, sandbox and permissions remain active. The bridge cancels interactive ACP permission requests. Use plan mode for analysis and default mode only for user-authorized changes. Avoid assigning tasks that interfere with the user's visible desktop.
+Use `plan` to review code and `default` for changes you have authorized. Specify the workspace and the files the agent may edit.
 
 ## Development
 
@@ -110,3 +117,13 @@ The local bridge uses Python's standard library. The official CLI and provider d
 ## License
 
 [MIT](LICENSE). This project is independently developed and uses Google's official ACP interface. It is not an official Google or OpenAI product.
+
+## 中文简介
+
+在 Codex 里选 `@Antigravity`，用 `plan` 模式审查当前项目。先调用 `status` 可以检查 CLI 和登录状态。需要修改文件时，请明确指定允许改动的范围。
+
+如需为这个插件单独开启自动批准，请按[预授权说明](#optional-tool-preapproval)修改个人配置。
+
+---
+
+[Back to quick start](#quick-start) &nbsp;·&nbsp; [Release notes](https://github.com/Uderwood-TZ/antigravity-bridge/releases) &nbsp;·&nbsp; [Report an issue](https://github.com/Uderwood-TZ/antigravity-bridge/issues/new)
