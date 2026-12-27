@@ -14,6 +14,10 @@ Ask **`@Antigravity`** for an independent review of a local checkout. Codex star
 
 For a first check, `status` tests the CLI connection and authenticated session without sending a model prompt.
 
+**Related projects** &nbsp;·&nbsp; [Example and setup](https://uderwood-tz.github.io/codex-bridges/projects/antigravity/) &nbsp;·&nbsp; [All 11 plugins](https://uderwood-tz.github.io/codex-bridges/#marketplace)
+
+Test a proposed fix with [OpenCode](https://github.com/Uderwood-TZ/opencode-bridge), or ask [OpenAI Personal](https://github.com/Uderwood-TZ/openai-personal-bridge) about a specific failure case using your API quota.
+
 ## What it can do
 
 | Capability | Details |
@@ -119,6 +123,8 @@ The local bridge uses Python's standard library. The official CLI and provider d
 [MIT](LICENSE). This project is independently developed and uses Google's official ACP interface. It is not an official Google or OpenAI product.
 
 ## 中文简介
+
+用 [OpenCode](https://github.com/Uderwood-TZ/opencode-bridge) 验证修复方案，或用 [OpenAI Personal](https://github.com/Uderwood-TZ/openai-personal-bridge) 分析具体的失败场景。后者使用项目的 API 额度。 [查看示例](https://uderwood-tz.github.io/codex-bridges/projects/antigravity/#zh) · [中文插件目录](https://uderwood-tz.github.io/codex-bridges/zh/#marketplace)
 
 在 Codex 里选 `@Antigravity`，用 `plan` 模式审查当前项目。先调用 `status` 可以检查 CLI 和登录状态。需要修改文件时，请明确指定允许改动的范围。
 
